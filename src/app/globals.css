@@ -1,0 +1,466 @@
+@import "tailwindcss";
+
+/* Explicit layer order: anything in `components` can be overridden by
+   Tailwind's utility classes, and our base reset can never fight them.
+   This is the root fix for spacing utilities being silently ignored. */
+@layer theme, base, components, utilities;
+
+/* ==========================================================================
+   URII : Design tokens
+   Dark, high-contrast system. Bold display type, glowing accent color,
+   bordered badge pills, elevated surfaces. The dictionary-entry concept
+   (WORD /pronunciation/) stays, now as a proper badge, not a faint label.
+   ========================================================================== */
+
+:root {
+  --bg: #0a0f1c;
+  --bg-alt: #0f1526;
+  --surface: #151d34;
+  --surface-2: #1c2748;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --ink: #f3f6fb;
+  --ink-soft: #a6b1c6;
+  --ink-faint: #6d7791;
+
+  --gold: #ffc247;
+  --gold-deep: #e6a422;
+  --clay: #ff7a50;
+  --clay-deep: #e8623a;
+  --primary: #4f7fff;
+
+  --white: #ffffff;
+
+  --radius-card: 16px;
+  --radius-sm: 10px;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+  section {
+    position: relative;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+}
+
+@layer components {
+  /* ===========================
+     CONTAINER
+  =========================== */
+  .container {
+    width: min(1280px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  /* ===========================
+     BADGE PILL
+  =========================== */
+  .badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 194, 71, 0.06);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .badge .badge-word {
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .badge .badge-phonetic {
+    color: var(--ink-soft);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  /* ===========================
+     SURFACE CARD
+  =========================== */
+  .index-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    position: relative;
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .index-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ===========================
+     BUTTONS
+  =========================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #1a1200;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: #ffd370;
+    box-shadow: 0 16px 34px rgba(255, 194, 71, 0.22);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border-strong);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ===========================
+     SECTIONS
+  =========================== */
+  .section {
+    padding: 80px 0;
+  }
+  .section-paper {
+    background: var(--bg);
+  }
+  .section-deep {
+    background: var(--bg-alt);
+  }
+  .section-ink {
+    background: linear-gradient(160deg, #101c3d 0%, #0a1226 100%);
+    color: var(--white);
+  }
+  .section-ink h1,
+  .section-ink h2,
+  .section-ink h3 {
+    color: var(--white);
+  }
+
+  .rule {
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 1024px) {
+    .section {
+      padding: 64px 0;
+    }
+  }
+  @media (max-width: 768px) {
+    .section {
+      padding: 52px 0;
+    }
+  }
+
+  /* ===========================
+     NAV LINK UNDERLINE
+  =========================== */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* ===========================
+     PHOTO TREATMENT
+  =========================== */
+  .photo-graded {
+    position: relative;
+  }
+  .photo-graded::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(10, 15, 28, 0.35), rgba(10, 15, 28, 0.05) 55%);
+    pointer-events: none;
+  }
+  .photo-graded img {
+    filter: saturate(0.9) contrast(1.05) brightness(0.97);
+  }
+
+  /* ===========================
+     GLOW
+  =========================== */
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .glow-drift {
+    animation: drift 14s ease-in-out infinite;
+  }
+
+  /* ===========================
+     SCROLL REVEAL
+  =========================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ===========================
+     GRAIN
+  =========================== */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===========================
+     FLOATING LABEL FIELD
+  =========================== */
+  .field {
+    position: relative;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: var(--bg-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 18px 10px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.25s ease;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  .field textarea {
+    padding-top: 26px;
+    resize: none;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field label {
+    position: absolute;
+    left: 18px;
+    top: 17px;
+    font-size: 15px;
+    color: var(--ink-faint);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    transform-origin: left top;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label,
+  .field textarea:not(:placeholder-shown) + label {
+    top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ===========================
+     TOPIC CHIP
+  =========================== */
+  .chip {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+  .chip.chip-active {
+    background: rgba(255, 194, 71, 0.12);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ===========================
+     SCROLLBAR
+  =========================== */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  /* ===========================
+     MOTION
+  =========================== */
+  .float {
+    animation: float 5s ease-in-out infinite;
+  }
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+}
+
+/* Keyframes stay outside any layer; they aren't declarations that need
+   cascade priority, and this keeps them usable everywhere reliably. */
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.08);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
